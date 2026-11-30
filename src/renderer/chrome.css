@@ -1,0 +1,141 @@
+/* Clarune beta.2: conventional two-row browser chrome.
+   Tab/window row is shared by all layouts; the toolbar never hosts tabs. */
+:root {
+  --tab-strip-height: 36px; --toolbar-height: 44px;
+  --chrome: #e8eef7; --sidebar: #f3f5f9; --paper: #ffffff;
+  --surface: #ffffff; --surface-2: #f0f3f8; --ink: #202a3a;
+  --text: #354154; --muted: #687387; --muted-2: #8b95a6;
+  --line: #dfe5ed; --accent: #2463df; --accent-hover: #1c50bd;
+  --accent-soft: #e1ebff; --accent-ink: #2452a4;
+  --shadow: 0 14px 44px #1e293b1a; --sidebar-width: 218px;
+}
+[data-theme=dark] {
+  --chrome: #1b2331; --sidebar: #1f2836; --paper: #242e3e;
+  --surface: #2b3648; --surface-2: #303c50; --ink: #ecf1fb;
+  --text: #dde5f3; --muted: #a5b1c5; --muted-2: #8291a8;
+  --line: #3b475c; --accent: #8cb4ff; --accent-hover: #bad1ff;
+  --accent-soft: #344b72; --accent-ink: #b8d1ff;
+}
+body { font-size: 12px; }
+#app { height: calc(100vh - var(--tab-strip-height)); min-width: 0; }
+/* First row. A minimum drag area remains even with many tabs. */
+.tab-strip { display: flex; align-items: center; gap: 4px; height: var(--tab-strip-height); padding: 0 0 0 7px; background: var(--chrome); user-select: none; }
+.tab-search.icon-button { width: 26px; height: 26px; border-radius: 8px; background: color-mix(in srgb,var(--paper) 50%,transparent); flex-shrink: 0; }
+.tab-search svg { width: 14px; height: 14px; }
+.titlebar-brand { display: none; align-items: center; gap: 8px; padding: 0 10px; color: var(--muted); font-size: 12px; }
+.titlebar-brand img { width: 20px; height: 20px; }
+.tab-strip-space { min-width: 32px; height: 100%; flex: 1; }
+.workspace-switch { height: 26px; display: flex; align-items: center; gap: 5px; min-width: 0; max-width: 130px; padding: 0 7px; border-radius: 7px; flex-shrink: 0; }
+.workspace-switch span { max-width: 70px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.workspace-switch svg { width: 13px; height: 13px; }
+.workspace-switch:hover { background: var(--line); }
+#titlebar-private { color: var(--muted); margin-right: 6px; }
+#titlebar-private svg { width: 17px; }
+.tab-strip .window-controls { display: flex; height: 36px; align-self: stretch; margin: 0; flex-shrink: 0; }
+.tab-strip .window-controls button { width: 43px; height: 36px; border-radius: 0; color: var(--text); }
+.tab-strip .window-controls svg { width: 13px; height: 13px; stroke-width: 1.4; }
+.tab-strip .window-controls .window-close:hover { color: white; background: #d93e45; }
+/* Actual horizontal tab strip. The plus follows the last tab, not the address bar. */
+.top-tabs { display: flex; align-self: stretch; align-items: flex-end; gap: 1px; flex: 0 1 auto; min-width: 0; overflow: auto hidden; scrollbar-width: none; -webkit-app-region: no-drag; }
+.top-tabs::-webkit-scrollbar { display: none; }
+.top-tabs .tab-item { display: flex; flex: 0 1 220px; width: 220px; min-width: 100px; max-width: 220px; height: 31px; min-height: 31px; gap: 8px; margin: 0; padding: 0 10px; color: var(--text); border: 0; border-radius: 9px 9px 0 0; background: transparent; box-shadow: none; }
+.top-tabs .tab-item:not(.active):hover { background: color-mix(in srgb,var(--paper) 55%,transparent); }
+.top-tabs .tab-item:not(.active)::after { content: ''; position: absolute; right: -1px; top: 8px; height: 15px; width: 1px; background: color-mix(in srgb,var(--muted) 25%,transparent); }
+.top-tabs .tab-item.active { background: var(--paper); color: var(--ink); }
+.top-tabs .tab-item.active::before { display: none; }
+.top-tabs .tab-item.active::after { display: none; }
+.top-tabs .tab-label { font-size: 11px; line-height: 20px; }
+.tab-icon { width: 20px; height: 20px; border-radius: 0; background: none; position: relative; }
+.top-tabs .tab-icon { width: 16px; height: 16px; }
+.top-tabs .tab-close { opacity: 1; width: 19px; height: 20px; border-radius: 50%; margin-left: 2px; flex-shrink: 0; }
+.top-tabs .tab-close svg { width: 11px; height: 11px; stroke-width: 1.8; }
+.top-tabs .tab-item.pinned { flex: 0 0 38px; width: 38px; min-width: 38px; max-width: 38px; padding: 0; justify-content: center; }
+.top-tabs .tab-item.pinned .tab-label, .top-tabs .tab-item.pinned .tab-pin, .top-tabs .tab-item.pinned .tab-close { display: none; }
+.top-tabs .tab-item.pinned .tab-audio { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; background: var(--paper); }
+.strip-new.icon-button { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; }
+.strip-new svg { width: 17px; height: 17px; }
+.tab-item.drag-before { box-shadow: inset 3px 0 var(--accent); }
+.tab-item.drag-after { box-shadow: inset -3px 0 var(--accent); }
+/* Second row. Full width in top mode, no leftover sidebar gutter or card frame. */
+.main-shell { padding: 0; min-height: 0; }
+.topbar { height: var(--toolbar-height); gap: 7px; padding: 0 10px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.nav-controls { display: flex; gap: 2px; }
+.topbar .icon-button { width: 30px; height: 30px; border-radius: 50%; }
+.topbar .icon-button svg { width: 16px; height: 16px; }
+.address-bar { height: 31px; gap: 3px; padding: 0 5px; border-radius: 18px; border: 1px solid transparent; box-shadow: none; background: var(--surface-2); }
+.address-bar:focus-within { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); background: var(--paper); }
+#address { height: 28px; font-size: 12px; }
+.address-icon { height: 25px; width: 26px; flex: 0 0 26px; border-radius: 50%; }
+.toolbar-tools { display: flex; gap: 1px; }
+#reader-toggle, #split-toggle { display: none; } /* Still available in menu / command palette. */
+.viewport, .viewport.web-active { border: 0; border-radius: 0; box-shadow: none; }
+.loading-line { top: calc(var(--toolbar-height) - 2px); left: 0; right: 0; }
+[data-tab-layout=top] .sidebar, [data-tab-layout=icons] .sidebar { display: none; }
+[data-tab-layout=sidebar] .titlebar-brand { display: flex; }
+[data-tab-layout=sidebar] .strip-new { display: none; }
+[data-tab-layout=icons] .top-tabs .tab-item { flex: 0 0 42px; width: 42px; min-width: 42px; max-width: 42px; justify-content: center; padding: 0; }
+[data-tab-layout=icons] .top-tabs .tab-label, [data-tab-layout=icons] .top-tabs .tab-close, [data-tab-layout=icons] .top-tabs .tab-pin { display: none; }
+[data-tab-layout=icons] .top-tabs .tab-audio { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; }
+/* Real icon assets only: no independent CSS crescent, no letter tiles. */
+.brand-mark, .clarune-symbol, .profile-avatar { display: block; object-fit: contain; background: none!important; box-shadow: none; border: 0; }
+.brand-mark { width: 27px; height: 27px; flex-shrink: 0; }
+.brand { height: 50px; padding: 0 4px; gap: 8px; }
+.brand-name { font-size: 18px; font-weight: 600; letter-spacing: -.7px; }
+.clarune-symbol { width: 60px; height: 60px; border-radius: 0; }
+.profile-avatar { width: 25px; height: 25px; border-radius: 0; }
+.favicon-img { display: block; width: 16px; height: 16px; object-fit: contain; }
+.tab-brand-icon { width: 18px; height: 18px; }
+.favicon-fallback { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; color: var(--muted); }
+.favicon-fallback svg { width: 17px; height: 17px; }
+.tab-icon .spinner { position: absolute; width: 18px; height: 18px; inset: 0; margin: auto; border-width: 1.5px; }
+.tab-icon:has(.spinner) .favicon-img { opacity: .28; }
+.sidebar { padding: 0 10px 10px; }
+.tabs-heading { display: none; }
+.workspace-heading { font-size: 11px; }
+.new-tab-button { margin: 12px 0 10px; }
+.sidebar .tab-item { height: 36px; min-height: 36px; }
+.sidebar .tab-item.active { box-shadow: none; }
+.sidebar .tab-item .tab-close { opacity: 1; }
+.sidebar .profile-button { min-width: 0; }
+.collapsed .brand { height: 50px; }
+.collapsed .brand-mark { display: none; }
+.collapsed .sidebar { width: 58px; }
+.collapsed .tab-item .tab-close { display: none; }
+.private-mode .sidebar { background: var(--sidebar); }
+/* Quiet home page. No welcome paragraphs, recommendations, or promotional cards. */
+.home-minimal { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px 110px; }
+.minimal-brand { display: flex; align-items: center; gap: 18px; margin-bottom: 30px; }
+.minimal-brand h1 { font-size: 48px; line-height: 1; font-weight: 600; letter-spacing: -2.1px; color: var(--ink); margin: 0; }
+.home-minimal .home-search { width: min(610px,92%); height: 50px; border-radius: 25px; padding: 6px 7px 6px 20px; margin: 0 0 26px; border: 1px solid var(--line); box-shadow: 0 3px 14px #263c3608; }
+.home-minimal .home-search input { font-size: 13px; }
+.home-minimal .home-search button { width: 36px; height: 36px; border-radius: 50%; background: transparent; color: var(--muted); }
+.home-minimal .home-search button:hover { background: var(--surface-2); }
+#search-engine-label { display: none; }
+.home-minimal .quick-section { width: min(620px,94%); margin: 0; }
+.home-minimal .quick-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.home-minimal .quick-link { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 84px; min-height: 85px; gap: 10px; padding: 10px 4px; border: 0; border-radius: 12px; background: transparent; box-shadow: none; }
+.home-minimal .quick-link:hover { transform: none; background: var(--surface-2); }
+.home-minimal .quick-icon { width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--surface-2)!important; color: var(--muted)!important; }
+.home-minimal .quick-icon .favicon-img { width: 25px; height: 25px; }
+.home-minimal .quick-icon .favicon-fallback svg { width: 22px; height: 22px; }
+.home-minimal .quick-link-name { max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; font-size: 11px; color: var(--text); }
+.about-mark .brand-mark { width: 42px; height: 42px; }
+.tab-picker { width: 360px; max-height: min(70vh,560px); padding: 10px; }
+.tab-picker-search { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--text); padding: 9px 10px; margin-bottom: 8px; }
+.tab-picker-list { max-height: 420px; overflow-y: auto; }
+.tab-picker-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px; border-radius: 7px; text-align: left; }
+.tab-picker-item:hover, .tab-picker-item:focus-visible { background: var(--surface-2); }
+.tab-picker-item .tab-label { font-size: 12px; }
+.tab-picker-item[aria-current=true] { color: var(--accent); }
+@media(max-width:900px) { .topbar { gap: 4px; padding: 0 7px; } .top-tabs .tab-item { min-width: 86px; } .tab-strip .window-controls button { width: 38px; } .minimal-brand h1 { font-size: 40px; } .home-minimal .quick-links { gap: 4px; } .home-minimal .quick-link { width: 76px; } }
+@media(prefers-reduced-motion:reduce) { .top-tabs { scroll-behavior: auto; } }
+
+/* Keep a neutral globe visible during failed or slow favicon requests. */
+.site-favicon { position:relative; width:16px; height:16px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.site-favicon .favicon-img { position:absolute; inset:0; opacity:0; }
+.site-favicon.loaded .favicon-img { opacity:1; }
+.site-favicon.loaded .favicon-fallback { visibility:hidden; }
+.home-minimal .quick-icon .site-favicon { width:25px; height:25px; }
+
+.home-games{margin-top:26px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 15px;font-size:12px;cursor:pointer}.home-games:hover{background:var(--surface-2);color:var(--text)}
+.games-drawer{width:min(620px,94vw)}.games-body{gap:18px}.games-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.game-card{min-height:112px;text-align:left;display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);cursor:pointer}.game-card:hover{border-color:var(--accent)}.game-card span{font-size:12px;color:var(--muted);line-height:1.5}.game-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.game-2048{width:min(360px,90vw);aspect-ratio:1;margin:12px auto;display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:8px;background:#9d988d;border-radius:12px}.game-2048 .tile{display:grid;place-items:center;border-radius:7px;background:#eee9df;font-size:24px;font-weight:700;color:#514c43}.game-2048 .tile-0{background:#c9c3b7}.game-2048 .tile-4{background:#ede0c8}.game-2048 .tile-8{background:#f2b179;color:white}.game-2048 .tile-16,.game-2048 .tile-32,.game-2048 .tile-64{background:#ed8c55;color:white}.game-2048 .tile-128,.game-2048 .tile-256,.game-2048 .tile-512{background:#e9cf68;color:#514c43}.game-controls{display:flex;justify-content:center;gap:8px}.memory-board{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:360px;margin:12px auto}.memory-card{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:24px;color:var(--text);cursor:pointer}.memory-card:disabled{background:var(--surface);cursor:default}.snake-board{display:grid;grid-template-columns:repeat(15,1fr);width:min(360px,90vw);aspect-ratio:1;gap:2px;margin:12px auto;padding:6px;background:var(--surface-2);border-radius:10px}.snake-cell{background:var(--surface);border-radius:2px}.snake-cell.snake-body{background:#4e9874}.snake-cell.snake-food{background:#dc765f;border-radius:50%}

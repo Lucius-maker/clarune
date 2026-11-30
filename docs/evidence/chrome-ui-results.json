@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-25T01:27:29.199Z",
+  "version": "0.2.0-beta.2",
+  "sandbox": true,
+  "softwareRendering": true,
+  "windowManager": "X11",
+  "passed": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "top tabs above address bar, no leftover sidebar, full-width content",
+      "pass": true,
+      "strip": {
+        "x": 0,
+        "y": 0,
+        "width": 1600,
+        "height": 36,
+        "bottom": 36,
+        "right": 1600
+      },
+      "tabs": {
+        "x": 37,
+        "y": 0,
+        "width": 220,
+        "height": 36,
+        "bottom": 36,
+        "right": 257
+      },
+      "bar": {
+        "x": 0,
+        "y": 36,
+        "width": 1600,
+        "height": 44,
+        "bottom": 80,
+        "right": 1600
+      },
+      "view": {
+        "x": 0,
+        "y": 80,
+        "width": 1600,
+        "height": 920,
+        "bottom": 1000,
+        "right": 1600
+      },
+      "side": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "bottom": 0,
+        "right": 0
+      },
+      "plus": {
+        "x": 261,
+        "y": 4,
+        "width": 28,
+        "height": 28,
+        "bottom": 32,
+        "right": 289
+      },
+      "controls": {
+        "x": 1471,
+        "y": 0,
+        "width": 129,
+        "height": 36,
+        "bottom": 36,
+        "right": 1600
+      },
+      "address": {
+        "x": 178,
+        "y": 43.5,
+        "width": 1278,
+        "height": 28,
+        "bottom": 71.5,
+        "right": 1456
+      },
+      "width": 1600
+    },
+    {
+      "name": "new blue icon is loaded in home and new-tab favicons from the same asset",
+      "pass": true
+    },
+    {
+      "name": "top-row plus, tab activation, horizontal keyboard selection, close and Ctrl+T work",
+      "pass": true
+    },
+    {
+      "name": "the layout picker switches sidebar / icon-only / top without losing tabs",
+      "pass": true
+    },
+    {
+      "name": "top-left tab search lists and activates real tabs",
+      "pass": true
+    },
+    {
+      "name": "real webpage-declared favicon is displayed; native webpage starts below the toolbar",
+      "pass": true,
+      "favicon": "http://127.0.0.1:33341/brand.svg",
+      "nativeBounds": {
+        "x": 1,
+        "y": 81,
+        "width": 1598,
+        "height": 918
+      }
+    },
+    {
+      "name": "horizontal drag-and-drop changes the persisted tab order",
+      "pass": true
+    },
+    {
+      "name": "pinned top tabs collapse to favicon width",
+      "pass": true
+    },
+    {
+      "name": "overflow tabs scroll; the selected tab, plus and window controls remain reachable",
+      "pass": true
+    },
+    {
+      "name": "900-pixel window retains full window controls and usable address bar",
+      "pass": true
+    },
+    {
+      "name": "real window-manager maximize and restore update the control glyph",
+      "pass": true
+    },
+    {
+      "name": "explicit layout selection and tab count survive restarting the application",
+      "pass": true
+    },
+    {
+      "name": "no renderer JavaScript exceptions during the tested interactions",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

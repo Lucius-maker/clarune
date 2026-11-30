@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN" data-tab-layout="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Clarune</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chrome.css">
+</head>
+<body>
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="i-forward" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+<symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-.5 6M20 4v6h-6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.6" ry="9"/><path d="M3 12h18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6l8-3Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3-5.7-3-5.7 3 1.1-6.3-4.6-4.5 6.4-.9L12 3Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M12 4v16"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h14"/></symbol>
+<symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M5.5 8h1M5.5 11h1"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.2A9 9 0 1 1 10.8 3 7 7 0 0 0 21 13.2Z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8m-4-5v5"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="m8 3 8 0-1 6 4 4v2H5v-2l4-4-1-6Zm4 12v7"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5V4ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5V4Zm5 5 6 6m0-6-6 6"/></symbol>
+<symbol id="i-sleep" viewBox="0 0 24 24"><path d="M4 12h6l-6 8h6M14 3h7l-7 9h7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+<symbol id="i-private" viewBox="0 0 24 24"><path d="M4 10h16M8 10l1-6h6l1 6M3 15a4 4 0 1 0 8 0m2 0a4 4 0 1 0 8 0M3 15h8m2 0h8m-10 1h2"/></symbol>
+<symbol id="i-minimize" viewBox="0 0 24 24"><path d="M6 16h12"/></symbol>
+<symbol id="i-maximize" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3v-8h18v8h-3M6 15h12v6H6v-6ZM17 12h1"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h10V3M7 21v-7h10v7"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8a2.5 2.5 0 1 1 4.7 1.3c-.7 1-2.2 1.3-2.2 3.2M12 17h.01"/></symbol>
+<symbol id="i-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3ZM12 9v5m0 3h.01"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8V4Z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="5"/><path d="m12 12 9 9m-5-5 3-3m-6 0 3-3"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M8 6V4h12v12h-2"/><rect x="4" y="8" width="12" height="12" rx="1"/></symbol>
+<symbol id="i-tabs-top" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v5M15 4v5"/></symbol>
+<symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 5h10M9 3v2m4 0c-.7 4-3.3 7-7 9m1-6c1 3 3 5 6 6M14 20l4-10 4 10m-6.5-3h5"/></symbol>
+</defs></svg>
+<header id="tab-strip" class="tab-strip drag-region" aria-label="标签栏与窗口控制">
+  <button id="tab-search" class="icon-button tab-search no-drag" title="搜索标签页" aria-label="搜索标签页"><svg><use href="#i-down"/></svg></button>
+  <span class="titlebar-brand"><img src="/assets/icon.svg" alt=""><span>Clarune</span></span>
+  <button id="top-workspace" class="workspace-switch no-drag" title="切换工作区" aria-label="切换工作区" hidden><svg><use href="#i-folder"/></svg><span></span><svg><use href="#i-down"/></svg></button>
+  <div id="top-tabs" class="top-tabs no-drag" role="tablist" aria-orientation="horizontal" aria-label="已打开的标签页"></div>
+  <button id="top-new-tab" class="icon-button strip-new no-drag" title="新标签页 · Ctrl T" aria-label="新标签页"><svg><use href="#i-plus"/></svg></button>
+  <div class="tab-strip-space drag-region" aria-hidden="true"></div>
+  <span id="titlebar-private" title="隐私窗口" hidden><svg><use href="#i-private"/></svg></span>
+<div class="window-controls no-drag"><button data-action="window:minimize" title="最小化" aria-label="最小化"><svg><use href="#i-minimize"/></svg></button><button data-action="window:maximize" title="最大化 / 还原" aria-label="最大化或还原"><svg><use href="#i-maximize"/></svg></button><button data-action="window:close" class="window-close" title="关闭窗口" aria-label="关闭窗口"><svg><use href="#i-close"/></svg></button></div>
+</header>
+<div id="app">
+  <aside class="sidebar" aria-label="标签页与工作区">
+    <div class="brand drag-region"><img class="brand-mark" src="/assets/icon.svg" alt=""><span class="brand-name">Clarune</span><button id="collapse-sidebar" class="icon-button no-drag" title="收起侧栏" aria-label="收起侧栏"><svg><use href="#i-sidebar"/></svg></button></div>
+    <div class="workspace-heading"><span>工作区</span><button id="workspace-add" class="tiny-button" title="新建工作区" aria-label="新建工作区"><svg><use href="#i-plus"/></svg></button></div>
+    <div id="workspaces" class="workspaces" aria-label="工作区"></div>
+    <div id="private-banner" class="private-banner" hidden><svg><use href="#i-private"/></svg><span>隐私窗口</span></div>
+    <button id="new-tab" class="new-tab-button"><svg><use href="#i-plus"/></svg><span>新标签页</span><kbd>Ctrl T</kbd></button>
+    <div class="tabs-heading"><span>标签页</span><span id="tab-count" class="count-badge">0</span></div>
+    <div id="tabs" class="tabs" role="tablist" aria-orientation="vertical" aria-label="已打开的标签页"></div>
+    <div class="sidebar-bottom"><button data-panel="bookmarks" class="side-link"><svg><use href="#i-star"/></svg><span>书签</span></button><button data-panel="history" class="side-link"><svg><use href="#i-clock"/></svg><span>历史记录</span></button><button data-panel="downloads" class="side-link"><svg><use href="#i-download"/></svg><span>下载</span><span id="download-count" class="nav-count" hidden></span></button><div class="sidebar-divider"></div><div class="bottom-row"><button data-panel="settings" class="profile-button"><img class="profile-avatar" src="/assets/icon.svg" alt=""><span class="profile-copy"><strong>设置</strong></span><svg><use href="#i-settings"/></svg></button><button id="private-window" class="icon-button" title="新建隐私窗口 · Ctrl Shift N" aria-label="新建隐私窗口"><svg><use href="#i-private"/></svg></button></div></div>
+  </aside>
+  <main class="main-shell">
+    <header class="topbar" aria-label="导航与地址栏">
+      <div class="nav-controls no-drag"><button id="nav-back" class="icon-button" title="后退 · Alt ←" aria-label="后退"><svg><use href="#i-back"/></svg></button><button id="nav-forward" class="icon-button" title="前进 · Alt →" aria-label="前进"><svg><use href="#i-forward"/></svg></button><button id="nav-reload" class="icon-button" title="刷新 · Ctrl R" aria-label="刷新"><svg><use href="#i-reload"/></svg></button><button id="nav-home" class="icon-button" title="首页" aria-label="首页"><svg><use href="#i-home"/></svg></button></div>
+      <form id="address-form" class="address-bar no-drag" role="search"><button type="button" id="site-info" class="address-icon" title="网站与隐私信息" aria-label="网站与隐私信息"><svg><use href="#i-search"/></svg></button><input id="address" list="domain-suggestions" type="text" aria-label="搜索或输入网址" placeholder="搜索，或输入网址" spellcheck="false" autocomplete="off" autocapitalize="off"><datalist id="domain-suggestions"></datalist><button type="button" id="bookmark-page" class="address-icon" title="收藏当前页面 · Ctrl D" aria-label="收藏当前页面"><svg><use href="#i-star"/></svg></button></form>
+      <div class="toolbar-tools no-drag"><button id="layout-toggle" class="icon-button" title="标签栏位置" aria-label="标签栏位置"><svg><use href="#i-tabs-top"/></svg></button><button id="translate-toggle" class="icon-button" title="翻译当前网页" aria-label="翻译当前网页"><svg><use href="#i-translate"/></svg></button><button id="reader-toggle" class="icon-button" title="阅读模式" aria-label="阅读模式"><svg><use href="#i-book"/></svg></button><button id="split-toggle" class="icon-button" title="双页分屏" aria-label="双页分屏"><svg><use href="#i-split"/></svg></button><button id="app-menu" class="icon-button" title="浏览器菜单" aria-label="浏览器菜单" aria-expanded="false"><svg><use href="#i-more"/></svg></button></div>
+
+    </header>
+    <div id="findbar" class="findbar" hidden><svg><use href="#i-search"/></svg><input id="find-input" aria-label="在页面中查找" placeholder="在页面中查找"><span id="find-count">0 / 0</span><button id="find-prev" class="icon-button" title="上一个" aria-label="上一个匹配"><svg><use href="#i-up"/></svg></button><button id="find-next" class="icon-button" title="下一个" aria-label="下一个匹配"><svg><use href="#i-down"/></svg></button><button id="find-close" class="icon-button" title="关闭查找" aria-label="关闭查找"><svg><use href="#i-close"/></svg></button></div>
+    <div id="split-strip" class="split-strip" hidden><svg><use href="#i-split"/></svg><span id="split-label">分屏浏览</span><span class="split-hint">点击页面，切换焦点</span><button id="split-close" class="text-button"><svg><use href="#i-close"/></svg>结束分屏</button></div>
+    <section id="viewport" class="viewport" aria-label="网页内容">
+      <div id="home" class="home home-minimal">
+        <div class="minimal-brand"><img class="clarune-symbol" src="/assets/icon.svg" alt=""><h1>Clarune</h1></div>
+        <form id="home-search-form" class="home-search" role="search"><svg><use href="#i-search"/></svg><input id="home-search" placeholder="搜索网页或输入网址" aria-label="新标签页搜索" autocomplete="off" spellcheck="false"><span id="search-engine-label">DuckDuckGo</span><button type="submit" aria-label="搜索"><svg><use href="#i-arrow"/></svg></button></form>
+        <div class="quick-section"><div id="quick-links" class="quick-links"></div></div><button id="home-games" class="home-games" type="button"><span>✦</span> 离线小游戏</button>
+      </div>
+      <div id="error-page" class="error-page" hidden><div class="error-icon"><svg><use href="#i-globe"/></svg></div><h1>无法打开此页面</h1><p id="error-description">暂时无法打开这个页面，请检查网络后重试。</p><code id="error-url"></code><div><button id="error-retry" class="primary-button">重新加载<svg><use href="#i-reload"/></svg></button><button id="error-home" class="secondary-button">返回新标签页</button></div><small id="error-code"></small></div>
+      <article id="reader" class="reader" hidden><div class="reader-toolbar"><button id="reader-close" class="text-button"><svg><use href="#i-back"/></svg>返回网页</button><span id="reader-time"></span><div><button id="reader-smaller" class="icon-button" title="缩小文字" aria-label="缩小阅读文字">A−</button><button id="reader-larger" class="icon-button" title="放大文字" aria-label="放大阅读文字">A+</button></div></div><div class="reader-content"><p id="reader-source" class="eyebrow"></p><h1 id="reader-title"></h1><p id="reader-byline"></p><div id="reader-body"></div><div class="reader-end">· · ·</div></div></article>
+      <div id="page-loading" class="page-loading" hidden><span class="spinner"></span><span>正在打开页面…</span></div>
+    </section>
+    <div id="loading-line" class="loading-line" hidden></div>
+  </main>
+</div>
+<div id="overlay-root"></div>
+<div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

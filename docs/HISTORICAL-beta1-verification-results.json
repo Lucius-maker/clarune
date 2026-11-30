@@ -1,0 +1,84 @@
+{
+  "date": "2026-10-24T11:17:33.360Z",
+  "platform": "linux",
+  "arch": "x64",
+  "sandbox": true,
+  "checks": [
+    {
+      "name": "real sandboxed Electron startup and Chinese home",
+      "pass": true
+    },
+    {
+      "name": "address-bar submission loads an actual web document",
+      "pass": true
+    },
+    {
+      "name": "untrusted pages have sandbox, context isolation, no Node or privileged bridge",
+      "pass": true,
+      "protections": [
+        {
+          "sandbox": true,
+          "nodeIntegration": false,
+          "contextIsolation": true,
+          "webSecurity": true,
+          "preload": false
+        }
+      ]
+    },
+    {
+      "name": "executable URL scheme rejected through live IPC",
+      "pass": true
+    },
+    {
+      "name": "built-in tracker block cancels an actual third-party request",
+      "pass": true
+    },
+    {
+      "name": "bookmark persistence model and native back/forward history",
+      "pass": true
+    },
+    {
+      "name": "two real WebContentsViews split with stable geometry and correct focused tab",
+      "pass": true
+    },
+    {
+      "name": "Mozilla article extraction, page text search and zoom",
+      "pass": true
+    },
+    {
+      "name": "native PDF output and bookmark HTML export",
+      "pass": true
+    },
+    {
+      "name": "real download lifecycle and saved bytes",
+      "pass": true
+    },
+    {
+      "name": "workspaces, background tab suspension and reactivation",
+      "pass": true
+    },
+    {
+      "name": "dirty form close/home cancellation and untouched select handling",
+      "pass": true
+    },
+    {
+      "name": "private windows have separate cookies, no history and no normal-session leak",
+      "pass": true
+    },
+    {
+      "name": "untrusted TLS certificate rejected and error UI displayed",
+      "pass": true
+    },
+    {
+      "name": "about:blank normalizes to an internal new tab without startup crash",
+      "pass": true
+    },
+    {
+      "name": "normal profile persists and tabs/settings restore after a fresh process",
+      "pass": true
+    }
+  ],
+  "passed": 16,
+  "failed": 0,
+  "scope": "local HTTP/TLS fixtures and real Electron; not a broad website or performance certification"
+}

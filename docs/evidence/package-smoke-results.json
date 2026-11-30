@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-25T01:31:57.830Z",
+  "packagePath": "/mnt/data/clarune_release/Clarune-0.2.0-beta.2-linux-x64",
+  "version": "0.2.0-beta.2",
+  "engineSHA256": "8d1b22526f2232b3469da463c04f5ac31ee72e7b3a7a99f174945e7bcd8ffb8e",
+  "sandbox": true,
+  "softwareRendering": true,
+  "passed": 7,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "release engine hash matches; production Node/inspector/file-privilege fuses remain disabled",
+      "pass": true
+    },
+    {
+      "name": "final executable starts with the actual two-row horizontal layout",
+      "pass": true
+    },
+    {
+      "name": "packaged new logo loads; plus and close controls work in the shipped binary",
+      "pass": true
+    },
+    {
+      "name": "packaged browser renders a real web document and its favicon without exposing privileged APIs",
+      "pass": true
+    },
+    {
+      "name": "layout and profile survive restarting the packaged executable",
+      "pass": true
+    },
+    {
+      "name": "installer updates desktop icon cache key and all raster sizes; uninstall preserves browsing profile",
+      "pass": true
+    },
+    {
+      "name": "no renderer exceptions in packaged-app checks",
+      "pass": true
+    }
+  ],
+  "errors": []
+}
