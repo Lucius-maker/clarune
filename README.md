@@ -15,3 +15,7 @@ Beta.6 adds in-place page text translation, usage-ranked frequent sites, and thr
 ## License
 
 Clarune source code and artwork are licensed under the PolyForm Noncommercial License 1.0.0: free for personal, educational, research and other non-commercial use; commercial use is not permitted. See `LICENSE`.
+
+## Contributor notice
+
+Claude (Anthropic) is not a contributor to this repository. The "Claude" entry that may appear in GitHub's contributor list is generated from a `Co-Authored-By` metadata line in an early commit that has since been rewritten and removed; it does not reflect any code contribution. All code in this repository was written by Lucius-maker.
